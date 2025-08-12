@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Analog Clock</title>
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80') no-repeat center center fixed;
+            background-size: cover;
+        }
+        .clock-container {
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .clock {
+            width: 300px;
+            height: 300px;
+            border: 6px solid #fff;
+            border-radius: 50%;
+            background: #f8f8f8;
+            position: relative;
+        }
+        .hand {
+            position: absolute;
+            left: 50%;
+            bottom: 50%;
+            transform-origin: bottom;
+            background: #222;
+        }
+        .hand.hour {
+            width: 8px;
+            height: 70px;
+            background: #333;
+            z-index: 2;
+        }
+        .hand.minute {
+            width: 5px;
+            height: 100px;
+            background: #555;
+            z-index: 3;
+        }
+        .hand.second {
+            width: 2px;
+            height: 120px;
+            background: #e74c3c;
+            z-index: 4;
+        }
+        .center-dot {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 16px;
+            height: 16px;
+            background: #fff;
+            border: 2px solid #222;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+        }
+        .number {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #222;
+            transform: translate(-50%, -50%);
+            user-select: none;
+        }
+        .digital {
+            margin-top: 24px;
+            color: #fff;
+            font-size: 1.5em;
+            text-shadow: 0 2px 8px #0006;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="clock-container">
+        <div class="clock">
+            <div class="hand hour" id="hourHand"></div>
+            <div class="hand minute" id="minuteHand"></div>
+            <div class="hand second" id="secondHand"></div>
+            <div class="center-dot"></div>
+            <!-- Numbers -->
+            <div class="number" style="transform: translate(-50%, -50%) rotate(30deg) translateY(-120px) rotate(-30deg);">1</div>
+            <div class="number" style="transform: translate(-50%, -50%) rotate(60deg) translateY(-120px) rotate(-60deg);">2</div>
+            <div class="number" style="transform: translate(-50%, -50%) rotate(90deg) translateY(-120px) rotate(-90deg);">3</div>
+            <div class="number" style="transform: translate(-50%, -50%) rotate(120deg) translateY(-120px) rotate(-120deg);">4</div>
+            <div class="number" style="transform: translate(-50%, -50%) rotate(150deg) translateY(-120px) rotate(-150deg);">5</div>
+            <div class="number" style="transform: translate(-50%, -50%) rotate(180deg) translateY(-120px) rotate(-180deg);">6</div>
+            <div class="number" style="transform: translate(-50%, -50%) rotate(210deg) translateY(-120px) rotate(-210deg);">7</div>
+            <div class="number" style="transform: translate(-50%, -50%) rotate(240deg) translateY(-120px) rotate(-240deg);">8</div>
+            <div class="number" style="transform: translate(-50%, -50%) rotate(270deg) translateY(-120px) rotate(-270deg);">9</div>
+            <div class="number" style="transform: translate(-50%, -50%) rotate(300deg) translateY(-120px) rotate(-300deg);">10</div>
+            <div class="number" style="transform: translate(-50%, -50%) rotate(330deg) translateY(-120px) rotate(-330deg);">11</div>
+            <div class="number" style="transform: translate(-50%, -50%) rotate(0deg) translateY(-120px) rotate(0deg);">12</div>
+        </div>
+        <div class="digital" id="digitalTime"></div>
+    </div>
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const hour = now.getHours();
+            const minute = now.getMinutes();
+            const second = now.getSeconds();
+            const ms = now.getMilliseconds();
+
+            const hourAngle = ((hour % 12) + minute / 60) * 30;
+            const minuteAngle = (minute + second / 60) * 6;
+            const secondAngle = (second + ms / 1000) * 6;
+
+            document.getElementById('hourHand').style.transform =
+                `translate(-50%, 0) rotate(${hourAngle}deg)`;
+            document.getElementById('minuteHand').style.transform =
+                `translate(-50%, 0) rotate(${minuteAngle}deg)`;
+            document.getElementById('secondHand').style.transform =
+                `translate(-50%, 0) rotate(${secondAngle}deg)`;
+
+            document.getElementById('digitalTime').textContent =
+                now.toLocaleTimeString();
+        }
+        setInterval(updateClock, 40);
+        updateClock();
+    </script>
+</body>
+</html>
